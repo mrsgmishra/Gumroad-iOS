@@ -33,6 +33,22 @@ jobs:
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO
 
+      - name: Build Simulator app (for Appetize.io)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Gumroad.xcodeproj \
+            -scheme Gumroad \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/SimDerivedData \
+            CODE_SIGNING_ALLOWED=NO
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/SimDerivedData/Build/Products/Debug-iphonesimulator/Gumroad.app \
+            Gumroad-simulator.zip
+          ls -la Gumroad-simulator.zip
+
       - name: Archive (unsigned)
         run: |
           set -o pipefail
@@ -62,5 +78,13 @@ jobs:
         with:
           name: Gumroad-ipa
           path: Gumroad.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gumroad-simulator
+          path: Gumroad-simulator.zip
           if-no-files-found: error
           retention-days: 30

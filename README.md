@@ -53,6 +53,16 @@ Tests/GumroadTests/             XCTest coverage for engine + store behavior
    - Free provisioning expires after 7 days; re-sideload to renew.
 6. On first launch, tap **Allow Notifications** so scheduled sale alerts appear as system notifications.
 
+## No iPhone? Test in a virtual iPhone in your browser (free)
+
+The workflow also produces **`Gumroad-simulator.zip`** (an iOS Simulator `.app` bundle), which can be streamed in a browser by [Appetize.io](https://appetize.io):
+
+1. Create a free account at <https://appetize.io> (no credit card).
+2. Go to <https://appetize.io/upload> and upload `Gumroad-simulator.zip` (extract it from the **`Gumroad-simulator`** artifact of the workflow run).
+3. Pick an iPhone model and click **Run** — a virtual iPhone opens in your browser tab.
+
+Free-plan limits (as of 2026): 30 streaming minutes per month, 3-minute session limit, 2 active devices. App data resets between sessions, and system notifications may not display inside the streamed simulator (in-app scheduling, banners, and the sales log all work).
+
 ## Local development (on a Mac)
 
 ```bash
