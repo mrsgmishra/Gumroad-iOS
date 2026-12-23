@@ -1,0 +1,15 @@
+# Build output
+build/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcarchive
+*.ipa
+
+# Extracted APK assets (only used as source material for icons)
+_apk_extract/
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
